@@ -1,0 +1,186 @@
+import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
+import { Button } from '../components/ui/Button';
+
+export function Home() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen"
+    >
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop"
+            alt="Spa relaxation"
+            className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+          <div className="absolute inset-0 bg-black/30" />
+        </div>
+
+        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto mt-20">
+          <motion.h1
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="text-5xl md:text-7xl lg:text-8xl text-white font-serif mb-6 leading-tight"
+          >
+            Awaken Your <br className="hidden md:block" /> Inner Radiance
+          </motion.h1>
+          <motion.p
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="text-lg md:text-xl text-spa-sand font-light mb-10 max-w-2xl mx-auto"
+          >
+            A sanctuary of tranquility and rejuvenation. Discover bespoke treatments and curated products for a holistic wellness journey.
+          </motion.p>
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-6"
+          >
+            <Link to="/booking">
+              <Button size="lg" className="w-full sm:w-auto bg-white text-spa-text hover:bg-spa-sand">
+                Book a Treatment
+              </Button>
+            </Link>
+            <Link to="/shop">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto text-white border-white hover:bg-white hover:text-spa-text">
+                Shop Collection
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* About Preview */}
+      <section className="py-24 px-6 md:px-12 bg-spa-cream">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div className="order-2 md:order-1 relative">
+            <div className="aspect-[3/4] overflow-hidden rounded-t-full">
+              <img
+                src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=2070&auto=format&fit=crop"
+                alt="Spa interior"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-spa-blush rounded-full -z-10" />
+          </div>
+          <div className="order-1 md:order-2 space-y-8">
+            <h2 className="text-4xl md:text-5xl font-serif text-spa-text">The Lumina Philosophy</h2>
+            <p className="text-spa-text-muted leading-relaxed text-lg">
+              We believe that true beauty stems from a foundation of holistic wellness. Our treatments are designed not just to enhance your physical appearance, but to restore balance to your mind and spirit.
+            </p>
+            <p className="text-spa-text-muted leading-relaxed text-lg">
+              Using only the finest organic ingredients and advanced therapeutic techniques, our expert practitioners tailor every experience to your unique needs.
+            </p>
+            <Link to="/about" className="inline-block mt-4">
+              <Button variant="outline">Discover Our Story</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Preview */}
+      <section className="py-24 px-6 md:px-12 bg-spa-beige">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif text-spa-text mb-6">Signature Treatments</h2>
+            <p className="text-spa-text-muted max-w-2xl mx-auto text-lg">
+              Curated experiences designed to transport you to a state of profound relaxation.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'Holistic Massage',
+                desc: 'A deeply restorative full-body massage using warm botanical oils to release tension and promote circulation.',
+                img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=1974&auto=format&fit=crop',
+              },
+              {
+                title: 'Radiance Facial',
+                desc: 'A bespoke facial treatment utilizing potent antioxidants and gentle exfoliation to reveal your natural glow.',
+                img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop',
+              },
+              {
+                title: 'Mineral Body Wrap',
+                desc: 'A detoxifying cocoon of mineral-rich clay and essential oils to purify and nourish the skin.',
+                img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop',
+              },
+            ].map((service, i) => (
+              <div key={i} className="group cursor-pointer">
+                <div className="aspect-[4/5] overflow-hidden mb-6 relative">
+                  <img
+                    src={service.img}
+                    alt={service.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                    <span className="text-white uppercase tracking-widest text-sm font-medium border-b border-white pb-1">View Details</span>
+                  </div>
+                </div>
+                <h3 className="text-2xl font-serif text-spa-text mb-3">{service.title}</h3>
+                <p className="text-spa-text-muted text-sm leading-relaxed">{service.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-16">
+            <Link to="/booking">
+              <Button>View All Services</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="py-24 px-6 md:px-12 bg-spa-cream">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-serif text-spa-text mb-6">The Apothecary</h2>
+              <p className="text-spa-text-muted max-w-xl text-lg">
+                Extend your spa experience at home with our curated collection of botanical skincare and wellness essentials.
+              </p>
+            </div>
+            <Link to="/shop">
+              <Button variant="outline">Shop All</Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { name: 'Nourishing Body Oil', price: '$48', img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1953&auto=format&fit=crop' },
+              { name: 'Rosewater Mist', price: '$32', img: 'https://images.unsplash.com/photo-1615397323754-6c1981273516?q=80&w=1974&auto=format&fit=crop' },
+              { name: 'Purifying Clay Mask', price: '$55', img: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1964&auto=format&fit=crop' },
+              { name: 'Calming Bath Salts', price: '$28', img: 'https://images.unsplash.com/photo-1614859324967-bdfce2611e40?q=80&w=1974&auto=format&fit=crop' },
+            ].map((product, i) => (
+              <div key={i} className="group cursor-pointer text-center">
+                <div className="aspect-square overflow-hidden mb-6 bg-spa-beige p-8">
+                  <img
+                    src={product.img}
+                    alt={product.name}
+                    className="w-full h-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <h4 className="font-serif text-lg text-spa-text mb-2">{product.name}</h4>
+                <p className="text-spa-text-muted text-sm">{product.price}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </motion.div>
+  );
+}
