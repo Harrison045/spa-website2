@@ -1,8 +1,13 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
+import { treatments } from '../data/treatments';
+import { products } from '../data/products';
+import { useCart } from '../context/CartContext';
+import { ShoppingBag, Eye } from 'lucide-react';
 
 export function Home() {
+  const { addToCart } = useCart();
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -61,7 +66,13 @@ export function Home() {
       </section>
 
       {/* About Preview */}
-      <section className="py-24 px-6 md:px-12 bg-spa-cream">
+      <motion.section 
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+        className="py-24 px-6 md:px-12 bg-spa-cream"
+      >
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="order-2 md:order-1 relative">
             <div className="aspect-[3/4] overflow-hidden rounded-t-full">
@@ -87,10 +98,16 @@ export function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Services Preview */}
-      <section className="py-24 px-6 md:px-12 bg-spa-beige">
+      <motion.section 
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+        className="py-24 px-6 md:px-12 bg-spa-beige"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-serif text-spa-text mb-6">Signature Treatments</h2>
@@ -100,27 +117,11 @@ export function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: 'Holistic Massage',
-                desc: 'A deeply restorative full-body massage using warm botanical oils to release tension and promote circulation.',
-                img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=1974&auto=format&fit=crop',
-              },
-              {
-                title: 'Radiance Facial',
-                desc: 'A bespoke facial treatment utilizing potent antioxidants and gentle exfoliation to reveal your natural glow.',
-                img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop',
-              },
-              {
-                title: 'Mineral Body Wrap',
-                desc: 'A detoxifying cocoon of mineral-rich clay and essential oils to purify and nourish the skin.',
-                img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop',
-              },
-            ].map((service, i) => (
-              <div key={i} className="group cursor-pointer">
+            {treatments.map((service) => (
+              <Link to={`/treatments/${service.id}`} key={service.id} className="group cursor-pointer">
                 <div className="aspect-[4/5] overflow-hidden mb-6 relative">
                   <img
-                    src={service.img}
+                    src={service.image}
                     alt={service.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
@@ -130,8 +131,8 @@ export function Home() {
                   </div>
                 </div>
                 <h3 className="text-2xl font-serif text-spa-text mb-3">{service.title}</h3>
-                <p className="text-spa-text-muted text-sm leading-relaxed">{service.desc}</p>
-              </div>
+                <p className="text-spa-text-muted text-sm leading-relaxed">{service.shortDesc}</p>
+              </Link>
             ))}
           </div>
 
@@ -141,10 +142,16 @@ export function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Featured Products */}
-      <section className="py-24 px-6 md:px-12 bg-spa-cream">
+      <motion.section 
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+        className="py-24 px-6 md:px-12 bg-spa-cream"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div>
@@ -159,20 +166,34 @@ export function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { name: 'Nourishing Body Oil', price: '$48', img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1953&auto=format&fit=crop' },
-              { name: 'Rosewater Mist', price: '$32', img: 'https://images.unsplash.com/photo-1615397323754-6c1981273516?q=80&w=1974&auto=format&fit=crop' },
-              { name: 'Purifying Clay Mask', price: '$55', img: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1964&auto=format&fit=crop' },
-              { name: 'Calming Bath Salts', price: '$28', img: 'https://images.unsplash.com/photo-1614859324967-bdfce2611e40?q=80&w=1974&auto=format&fit=crop' },
-            ].map((product, i) => (
-              <div key={i} className="group cursor-pointer text-center">
-                <div className="aspect-square overflow-hidden mb-6 bg-spa-beige p-8">
+            {products.slice(0, 4).map((product) => (
+              <div key={product.id} className="group relative text-center">
+                <div className="aspect-square overflow-hidden mb-6 bg-spa-beige p-8 relative rounded-2xl">
                   <img
-                    src={product.img}
+                    src={product.image}
                     alt={product.name}
                     className="w-full h-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
                     referrerPolicy="no-referrer"
                   />
+                  <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  
+                  {/* Overlay Buttons */}
+                  <div className="absolute inset-x-4 bottom-4 flex flex-col gap-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                    <Button 
+                      onClick={() => addToCart(product, 1)}
+                      className="w-full bg-white text-spa-text hover:bg-spa-sand py-2 h-10 text-[10px] uppercase tracking-widest flex items-center justify-center shadow-lg"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5 mr-2" />
+                      Add to Cart
+                    </Button>
+                    <Link 
+                      to={`/shop/${product.id}`}
+                      className="w-full bg-spa-text text-white hover:bg-spa-text/90 py-2 h-10 text-[10px] uppercase tracking-widest flex items-center justify-center shadow-lg rounded-md transition-colors"
+                    >
+                      <Eye className="w-3.5 h-3.5 mr-2" />
+                      View Details
+                    </Link>
+                  </div>
                 </div>
                 <h4 className="font-serif text-lg text-spa-text mb-2">{product.name}</h4>
                 <p className="text-spa-text-muted text-sm">{product.price}</p>
@@ -180,10 +201,16 @@ export function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Client Testimonials */}
-      <section className="py-24 px-6 md:px-12 bg-spa-beige">
+      <motion.section 
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+        className="py-24 px-6 md:px-12 bg-spa-beige"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-serif text-spa-text mb-6">Client Experiences</h2>
@@ -228,7 +255,7 @@ export function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
     </motion.div>
   );
 }

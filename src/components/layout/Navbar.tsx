@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../ui/Button';
+import { useCart } from '../../context/CartContext';
+import { CartDrawer } from '../shop/CartDrawer';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -15,7 +17,9 @@ const navLinks = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const location = useLocation();
+  const { totalItems } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,9 +65,17 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center space-x-6">
-          <Link to="/shop" className="text-spa-text hover:text-spa-green transition-colors">
+          <button 
+            onClick={() => setCartDrawerOpen(true)}
+            className="text-spa-text hover:text-spa-green transition-colors relative"
+          >
             <ShoppingBag className="w-5 h-5" strokeWidth={1.5} />
-          </Link>
+            {totalItems > 0 && (
+              <span className="absolute -top-2 -right-2 bg-spa-green text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                {totalItems}
+              </span>
+            )}
+          </button>
           <button
             className="md:hidden text-spa-text hover:text-spa-green transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -99,6 +111,9 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Cart Drawer */}
+      <CartDrawer isOpen={cartDrawerOpen} onClose={() => setCartDrawerOpen(false)} />
     </header>
   );
 }

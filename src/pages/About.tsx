@@ -19,7 +19,13 @@ export function About() {
         </div>
 
         {/* Mission Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-32">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-32"
+        >
           <div className="order-2 md:order-1 space-y-8">
             <h2 className="text-4xl font-serif text-spa-text">The Vision</h2>
             <p className="text-spa-text-muted leading-relaxed text-lg">
@@ -45,10 +51,16 @@ export function About() {
               />
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Values */}
-        <div className="bg-spa-beige py-24 px-8 md:px-16 rounded-3xl mb-32">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="bg-spa-beige py-24 px-8 md:px-16 rounded-3xl mb-32"
+        >
           <div className="text-center mb-16">
             <h2 className="text-4xl font-serif text-spa-text mb-6">Our Core Values</h2>
           </div>
@@ -67,10 +79,15 @@ export function About() {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Gallery */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1 }}
+        >
           <h2 className="text-4xl font-serif text-spa-text mb-12 text-center">The Sanctuary</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop" alt="Gallery 1" className="w-full aspect-square object-cover rounded-tl-3xl" referrerPolicy="no-referrer" />
@@ -80,7 +97,7 @@ export function About() {
             <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1953&auto=format&fit=crop" alt="Gallery 5" className="w-full aspect-square object-cover rounded-bl-3xl" referrerPolicy="no-referrer" />
             <img src="https://images.unsplash.com/photo-1615397323754-6c1981273516?q=80&w=1974&auto=format&fit=crop" alt="Gallery 6" className="w-full aspect-square object-cover rounded-br-3xl" referrerPolicy="no-referrer" />
           </div>
-        </div>
+        </motion.div>
       </div>
     </motion.div>
   );
