@@ -181,6 +181,54 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      {/* Client Testimonials */}
+      <section className="py-24 px-6 md:px-12 bg-spa-beige">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif text-spa-text mb-6">Client Experiences</h2>
+            <p className="text-spa-text-muted max-w-2xl mx-auto text-lg">
+              Read what our guests have to say about their time at Lumina.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                quote: "An absolute oasis in the city. The Holistic Massage melted away months of stress. I left feeling completely renewed and centered.",
+                author: "Sarah Jenkins"
+              },
+              {
+                quote: "The Radiance Facial is transformative. The esthetician was incredibly knowledgeable, and the organic products smelled divine. My skin has never looked better.",
+                author: "Emily Chen"
+              },
+              {
+                quote: "From the moment you walk in, the atmosphere is pure tranquility. Every detail is thoughtfully curated for relaxation. A truly five-star experience.",
+                author: "Michael Thompson"
+              }
+            ].map((testimonial, i) => (
+              <motion.div 
+                key={i} 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: i * 0.2 }}
+                className="bg-spa-cream p-10 rounded-2xl shadow-sm border border-spa-sand/50 text-center flex flex-col justify-center"
+              >
+                <div className="text-spa-green mb-6 flex justify-center space-x-1">
+                  {[1, 2, 3, 4, 5].map(star => (
+                    <svg key={star} className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-spa-text-muted italic leading-relaxed mb-6 flex-grow">"{testimonial.quote}"</p>
+                <p className="font-serif text-spa-text text-lg">— {testimonial.author}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
     </motion.div>
   );
 }
